@@ -9,7 +9,7 @@
     <script src="../js/cart.js" type="module"></script>
   </head>
 
-  <body>
+  <body class="cart-page">
     <header class="divider">
       <div class="logo">
         <img src="../images/noun_Tent_2517.svg" alt="tent image for logo" />
@@ -28,12 +28,24 @@
     </header>
 
     <main class="divider">
-      <section class="products">
+      <section class="products cart-layout">
+        <div class="cart-heading">
+          <div>
+            <p class="cart-eyebrow">YOUR SHOPPING BAG</p>
+            <h2>Shopping Cart</h2>
+          </div>
+          <a class="cart-continue" href="../index.html">← Continue shopping</a>
+        </div>
+        <div class="cart-content">
+          <div class="cart-items-panel">
+            <div class="cart-items-heading"><span>Product</span><span>Quantity</span><span>Price</span></div>
         <h2>My Cart</h2>
         <ul class="product-list"></ul>
-        <div class="list-footer">
-          <a href="../index.html">Continue Shopping</a>
-          <a href="../checkout/index.html">Continue to Checkout</a>
+          </div>
+          <aside class="cart-order-summary" aria-live="polite"></aside>
+        <div class="list-footer cart-actions">
+          <a class="cart-continue-bottom" href="../index.html">Continue shopping</a>
+          <a class="cart-checkout" href="../checkout/index.html">Proceed to checkout →</a>
         </div>
       </section>
     </main>
