@@ -1,19 +1,24 @@
 import { renderListWithTemplate } from "./utils.mjs";
+
 function productCardTemplate(product) {
-  const imagePath = product.Image.replace(
-    "../images/",
-    `${import.meta.env.BASE_URL}images/`
-  );
+  const rawImage = product.Image ?? product.Images?.PrimaryMedium ?? product.Images?.PrimaryLarge ?? "";
+  const imagePath = rawImage.startsWith("http")
+    ? rawImage
+    : rawImage.replace("../images/", `${import.meta.env.BASE_URL}images/`);
+  const brand = product.Brand?.Name ?? "";
+  const name = product.NameWithoutBrand ?? product.Name ?? "Product";
+  const price = product.FinalPrice ?? product.ListPrice ?? "";
 
   return `<li class="product-card">
-    <a href="${import.meta.env.BASE_URL}product_pages/?product=${product.Id}">
-      <img src="${imagePath}" alt="Image of ${product.Name}" />
-      <h3 class="card__brand">${product.Brand.Name}</h3>
-      <h2 class="card__name">${product.NameWithoutBrand}</h2>
-      <p class="product-card__price">$${product.FinalPrice}</p>
+    <a href="${import.meta.env.BASE_URL}product_pages/?product=${encodeURIComponent(product.Id)}">
+      <img src="${imagePath}" alt="Image of ${name}" />
+      <h3 class="card__brand">${brand}</h3>
+      <h2 class="card__name">${name}</h2>
+      <p class="product-card__price">${price !== "" ? `$${price}` : ""}</p>
     </a>
   </li>`;
 }
+
 export default class ProductList {
   constructor(category, dataSource, listElement) {
     this.category = category;
@@ -22,11 +27,23 @@ export default class ProductList {
   }
 
   async init() {
-    const list = await this.dataSource.getData();
-    this.renderList(list);
+    const heading = document.querySelector(".products h2");
+    if (heading) heading.textContent = `Top Products: ${this.category.replaceAll("-", " ")}`;
+
+    try {
+      const products = await this.dataSource.getData();
+      if (!products.length) {
+        this.listElement.innerHTML = "<li>No products are available in this category yet.</li>";
+        return;
+      }
+      this.renderList(products);
+    } catch (error) {
+      console.error("Unable to load products:", error);
+      this.listElement.innerHTML = "<li>Products could not be loaded. Please try again later.</li>";
+    }
   }
 
-  renderList(list) {
-    renderListWithTemplate(productCardTemplate, this.listElement, list);
+  renderList(products) {
+    renderListWithTemplate(productCardTemplate, this.listElement, products, "beforeend", true);
   }
 }
