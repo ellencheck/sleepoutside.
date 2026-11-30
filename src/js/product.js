@@ -9,7 +9,30 @@ function addProductToCart(product) {
   const cartItems = Array.isArray(cart) ? cart : [];
   cartItems.push(product);
   setLocalStorage("so-cart", cartItems);
-  alertMessage(`${product.Name} was added to your cart.`);
+  showAddedToCart(product, cartItems.length);
+}
+
+function showAddedToCart(product, cartCount) {
+  document.querySelector(".add-to-cart-confirmation")?.remove();
+
+  const panel = document.createElement("section");
+  panel.className = "add-to-cart-confirmation";
+  panel.setAttribute("role", "status");
+  panel.setAttribute("aria-live", "polite");
+  panel.innerHTML = `
+    <div class="confirmation-check" aria-hidden="true">✓</div>
+    <div class="confirmation-copy">
+      <h3>Added to your cart!</h3>
+      <p>${product.NameWithoutBrand ?? product.Name ?? "This item"} is now in your cart.</p>
+      <p class="confirmation-count">Items in your cart: <strong>${cartCount}</strong></p>
+    </div>
+    <div class="confirmation-actions">
+      <a class="confirmation-view-cart" href="../cart/index.html">VIEW CART</a>
+      <a class="confirmation-continue" href="../index.html">CONTINUE SHOPPING</a>
+    </div>
+  `;
+  document.querySelector(".product-detail").append(panel);
+  panel.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
 function imageFor(product) {
