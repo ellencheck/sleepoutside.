@@ -1,2 +1,1 @@
-// The home page presents all shopping categories.
-// Product lists are loaded on the dedicated product listing page.
+// The home page displays all product categories. Product listings load on their own category page.
