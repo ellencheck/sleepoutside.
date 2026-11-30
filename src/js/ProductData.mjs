@@ -1,9 +1,6 @@
 function convertToJson(res) {
-  if (res.ok) {
-    return res.json();
-  } else {
-    throw new Error("Bad Response");
-  }
+  if (res.ok) return res.json();
+  throw new Error(`Bad Response: ${res.status}`);
 }
 
 export default class ProductData {
@@ -11,11 +8,13 @@ export default class ProductData {
     this.category = category;
     this.path = `${import.meta.env.BASE_URL}json/${this.category}.json`;
   }
-  getData() {
-    return fetch(this.path)
-      .then(convertToJson)
-      .then((data) => data);
+
+  async getData() {
+    const data = await fetch(this.path).then(convertToJson);
+    // Some category files use the API response shape { Result: [...] }.
+    return Array.isArray(data) ? data : (data.Result ?? []);
   }
+
   async findProductById(id) {
     const products = await this.getData();
     return products.find((item) => item.Id === id);
