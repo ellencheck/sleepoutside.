@@ -639,3 +639,62 @@ footer {
   .cart-page .cart-actions { flex-direction:column; align-items:stretch; }
   .cart-page .cart-actions a { text-align:center; }
 }
+
+
+/* Clear next-step confirmation after adding a product */
+.add-to-cart-confirmation {
+  display: grid;
+  grid-template-columns: 54px minmax(0,1fr);
+  gap: .5rem 1rem;
+  align-items: center;
+  margin: 1.5rem 0 .25rem;
+  padding: 1.25rem;
+  border: 2px solid #2f7048;
+  border-radius: 12px;
+  background: #f0f8f1;
+  box-shadow: 0 5px 18px rgba(35,75,48,.12);
+}
+.confirmation-check {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #2f7048;
+  color: #fff;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+.confirmation-copy h3 { margin: 0 0 .2rem; color: #205536; font-size: 1.3rem; }
+.confirmation-copy p { margin: .15rem 0; color: #34483a; }
+.confirmation-count { font-size: .92rem; }
+.confirmation-actions {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .75rem;
+  margin-top: .75rem;
+}
+.confirmation-actions a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: .8rem 1rem;
+  border: 2px solid var(--secondary-color);
+  border-radius: 8px;
+  text-align: center;
+  text-decoration: none;
+  font-size: .98rem;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+.confirmation-view-cart { background: var(--secondary-color); color: #fff; }
+.confirmation-view-cart:hover { background: var(--tertiary-color); border-color: var(--tertiary-color); }
+.confirmation-continue { background: #fff; color: var(--secondary-color); }
+.confirmation-continue:hover { background: #e5eee5; }
+@media (max-width: 550px) {
+  .add-to-cart-confirmation { padding: 1rem; }
+  .confirmation-actions { grid-template-columns: 1fr; }
+  .confirmation-actions a { min-height: 52px; }
+}
