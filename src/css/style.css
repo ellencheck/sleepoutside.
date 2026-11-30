@@ -442,6 +442,12 @@ footer {
   .cart-card__price {
     grid-row: 3;
   }
+
+  .cart-card__remove {
+    grid-column: 2;
+    grid-row: 4;
+    justify-self: start;
+  }
 }
 
 
